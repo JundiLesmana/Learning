@@ -346,8 +346,13 @@ pub async fn handler() -> Html<String> {
           </a>
         </li>
         <li>
-          <a href="/Learning/Bandingkan/">
-            <span class="dot"></span>Bandingkan
+          <a href="/Learning/Sorting-Alasan/">
+            <span class="dot"></span>Sorting: Alasan & Contoh Program
+          </a>
+        </li>
+        <li>
+          <a href="/Learning/Benchmark/">
+            <span class="dot"></span>Benchmark
           </a>
         </li>
         <span class="sidebar-section-label">Pointer & Memori</span>

@@ -518,7 +518,7 @@ pub async fn handler() -> Html<String> {
           </a>
         </li>
         <li>
-          <a href="/Learning/Bandingkan/">
+          <a href="/Learning/Benchmark/">
             <span class="dot"></span>
             Bandingkan
           </a>

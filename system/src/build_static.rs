@@ -15,7 +15,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("Bubble-Sorting/index.html", bubble_sorting::handler().await.0),
         ("Selection-Sorting/index.html", selection_sorting::handler().await.0),
         ("Quick-Sorting/index.html", quick_sorting::handler().await.0),
-        ("Bandingkan/index.html", compare::handler().await.0),
+        ("Benchmark/index.html", compare::handler().await.0),
         ("Pointer/index.html", pointer::handler().await.0),
         ("Distribusi-Normal/index.html", statistics::handler().await.0),
         ("Pohon/index.html", tree::handler().await.0),

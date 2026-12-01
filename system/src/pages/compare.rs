@@ -100,7 +100,7 @@ pub async fn handler() -> Html<String> {
         <li><a href="/Learning/Bubble-Sorting/"><span class="dot"></span>Bubble Sort</a></li>
         <li><a href="/Learning/Selection-Sorting/"><span class="dot"></span>Selection Sort</a></li>
         <li><a href="/Learning/Quick-Sorting/"><span class="dot"></span>Quick Sort</a></li>
-        <li><a href="/Learning/Bandingkan/" class="active"><span class="dot"></span>Bandingkan</a></li>
+        <li><a href="/Learning/Benchmark/" class="active"><span class="dot"></span>Benchmark</a></li>
         <span class="sidebar-section-label">Pointer &amp; Memori</span>
         <li><a href="/Learning/Pointer/"><span class="dot"></span>Pointer Simulation</a></li>
         <span class="sidebar-section-label">Statistika &amp; Probabilitas</span>
@@ -449,5 +449,5 @@ window.addEventListener('DOMContentLoaded', function () { prepare(); renderGrowt
         .replace("__SELECTION__", include_str!("sorting/selection.js"))
         .replace("__QUICK__", include_str!("sorting/quick.js"))
         .replace("__INSERTION__", include_str!("sorting/insertion.js"));
-    Html(layout("Bandingkan", "compare", "/Learning/", &body))
+    Html(layout("Benchmark", "compare", "/Learning/", &body))
 }
