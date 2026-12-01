@@ -2775,6 +2775,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
 // Also expose EigenViz globally for testing
 window.EigenViz = EigenViz;
+</script>
 "#;
     Html(layout("Nilai & Vektor Eigen", "eigen", "/Learning/", body))
 }
