@@ -96,6 +96,21 @@ pub async fn handler() -> Html<String> {
             <span class="dot"></span>Bubble Sort
           </a>
         </li>
+        <li>
+          <a href="/Learning/Selection-Sorting/">
+            <span class="dot"></span>Selection Sort
+          </a>
+        </li>
+        <li>
+          <a href="/Learning/Quick-Sorting/">
+            <span class="dot"></span>Quick Sort
+          </a>
+        </li>
+        <li>
+          <a href="/Learning/Bandingkan/">
+            <span class="dot"></span>Bandingkan
+          </a>
+        </li>
         <span class="sidebar-section-label">Pointer & Memori</span>
         <li>
           <a href="/Learning/Pointer/">

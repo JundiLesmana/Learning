@@ -239,6 +239,9 @@ pub async fn handler() -> Html<String> {
         <span class="sidebar-section-label">Algoritma Sorting</span>
         <li><a href="/Learning/Insert-Sorting/"><span class="dot"></span>Insertion Sort</a></li>
         <li><a href="/Learning/Bubble-Sorting/"><span class="dot"></span>Bubble Sort</a></li>
+        <li><a href="/Learning/Selection-Sorting/"><span class="dot"></span>Selection Sort</a></li>
+        <li><a href="/Learning/Quick-Sorting/"><span class="dot"></span>Quick Sort</a></li>
+        <li><a href="/Learning/Bandingkan/"><span class="dot"></span>Bandingkan</a></li>
         <span class="sidebar-section-label">Pointer &amp; Memori</span>
         <li><a href="/Learning/Pointer/"><span class="dot"></span>Pointer Simulation</a></li>
         <span class="sidebar-section-label">Statistika &amp; Probabilitas</span>

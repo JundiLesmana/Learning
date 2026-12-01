@@ -199,6 +199,24 @@ pub async fn handler() -> Html<String> {
             Bubble Sort
           </a>
         </li>
+        <li>
+          <a href="/Learning/Selection-Sorting/">
+            <span class="dot"></span>
+            Selection Sort
+          </a>
+        </li>
+        <li>
+          <a href="/Learning/Quick-Sorting/">
+            <span class="dot"></span>
+            Quick Sort
+          </a>
+        </li>
+        <li>
+          <a href="/Learning/Bandingkan/">
+            <span class="dot"></span>
+            Bandingkan
+          </a>
+        </li>
         <span class="sidebar-section-label">Pointer & Memori</span>
         <li>
           <a href="/Learning/Pointer/">
@@ -317,6 +335,36 @@ pub async fn handler() -> Html<String> {
         <div class="learn-item-meta">
           <span class="meta-badge">Interaktif</span>
           <span class="meta-time">Kalkulator tersedia</span>
+        </div>
+      </a>
+
+      <a href="/Learning/Selection-Sorting/" class="learn-item glass">
+        <div class="learn-item-num">08 &mdash; Sorting</div>
+        <h3>Selection Sort</h3>
+        <p>Pengurutan dengan memilih elemen ekstrem tiap putaran lalu menukarnya ke posisi final. Lengkap dengan animasi langkah, pointer, dan analisis stabilitas.</p>
+        <div class="learn-item-meta">
+          <span class="meta-badge">Interaktif</span>
+          <span class="meta-time">Simulasi tersedia</span>
+        </div>
+      </a>
+
+      <a href="/Learning/Quick-Sorting/" class="learn-item glass">
+        <div class="learn-item-num">09 &mdash; Sorting</div>
+        <h3>Quick Sort</h3>
+        <p>Divide and conquer dengan partisi Lomuto/Hoare dan pilihan pivot. Visualisasi batang, pohon rekursi, call stack, dan analisis kasus.</p>
+        <div class="learn-item-meta">
+          <span class="meta-badge">Interaktif</span>
+          <span class="meta-time">Simulasi tersedia</span>
+        </div>
+      </a>
+
+      <a href="/Learning/Bandingkan/" class="learn-item glass">
+        <div class="learn-item-num">10 &mdash; Sorting</div>
+        <h3>Bandingkan Sorting</h3>
+        <p>Balapan Bubble, Selection, Quick, dan Insertion pada array yang sama, tabel perbandingan, dan grafik pertumbuhan operasi.</p>
+        <div class="learn-item-meta">
+          <span class="meta-badge">Interaktif</span>
+          <span class="meta-time">Grafik tersedia</span>
         </div>
       </a>
     </div>
