@@ -1,4 +1,4 @@
-use learning_notes::pages::{home, about, mylearn, insert_sorting, bubble_sorting, selection_sorting, quick_sorting, compare, pointer, statistics, tree, network, eigen};
+use learning_notes::pages::{home, about, mylearn, insert_sorting, bubble_sorting, selection_sorting, quick_sorting, compare, pointer, statistics, tree, tree_learning, network, eigen};
 use std::fs;
 use std::path::Path;
 
@@ -19,6 +19,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("Pointer/index.html", pointer::handler().await.0),
         ("Distribusi-Normal/index.html", statistics::handler().await.0),
         ("Pohon/index.html", tree::handler().await.0),
+        ("Tree-Struktur-Data/index.html", tree_learning::handler().await.0),
         ("Jaringan-Komputer/index.html", network::handler().await.0),
         ("Nilai-Eigen/index.html", eigen::handler().await.0),
     ];

@@ -744,6 +744,7 @@ pub fn topology_markup() -> String {
         <span class="sidebar-section-label">Statistika &amp; Probabilitas</span>
         <li><a href="/Learning/Distribusi-Normal/"><span class="dot"></span>Distribusi Normal</a></li>
         <span class="sidebar-section-label">Graf Terapan</span>
+        <li><a href="/Learning/Tree-Struktur-Data/"><span class="dot"></span>Tree &amp; Penelusuran Tree</a></li>
         <li><a href="/Learning/Pohon/"><span class="dot"></span>Pohon (Tree)</a></li>
         <span class="sidebar-section-label">Jaringan Komputer</span>
         <li><a href="/Learning/Jaringan-Komputer/" class="active"><span class="dot"></span>Jaringan Komputer</a></li>

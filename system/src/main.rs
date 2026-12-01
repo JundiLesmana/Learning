@@ -17,6 +17,7 @@ async fn main() {
         .route("/Pointer", get(pages::pointer::handler))
         .route("/Distribusi-Normal", get(pages::statistics::handler))
         .route("/Pohon", get(pages::tree::handler))
+        .route("/Tree-Struktur-Data", get(pages::tree_learning::handler))
         .route("/Jaringan-Komputer", get(pages::network::handler))
         .route("/Nilai-Eigen", get(pages::eigen::handler))
         .layer(CorsLayer::permissive());

@@ -238,6 +238,12 @@ pub async fn handler() -> Html<String> {
             Pohon (Tree)
           </a>
         </li>
+        <li>
+          <a href="/Learning/Tree-Struktur-Data/">
+            <span class="dot"></span>
+            Tree &amp; Penelusuran Tree
+          </a>
+        </li>
         <span class="sidebar-section-label">Jaringan Komputer</span>
         <li>
           <a href="/Learning/Jaringan-Komputer/">
@@ -318,8 +324,18 @@ pub async fn handler() -> Html<String> {
         </div>
       </a>
 
+      <a href="/Learning/Tree-Struktur-Data/" class="learn-item glass">
+        <div class="learn-item-num">06 &mdash; Graf Terapan</div>
+        <h3>Tree &amp; Penelusuran Tree</h3>
+        <p>Pelajari tree sebagai struktur hierarkis, BST, traversal, rekonstruksi dari urutan kunjungan, dan latihan interaktif.</p>
+        <div class="learn-item-meta">
+          <span class="meta-badge">Interaktif</span>
+          <span class="meta-time">5 modul tersedia</span>
+        </div>
+      </a>
+
       <a href="/Learning/Jaringan-Komputer/" class="learn-item glass">
-        <div class="learn-item-num">06 &mdash; Jaringan</div>
+        <div class="learn-item-num">07 &mdash; Jaringan</div>
         <h3>Jaringan Komputer</h3>
         <p>Susun topologi, pantau kinerja, terapkan defense in depth, dan troubleshooting jaringan lewat diorama 3D interaktif.</p>
         <div class="learn-item-meta">
@@ -329,7 +345,7 @@ pub async fn handler() -> Html<String> {
       </a>
 
       <a href="/Learning/Nilai-Eigen/" class="learn-item glass">
-        <div class="learn-item-num">07 &mdash; Aljabar Linear</div>
+        <div class="learn-item-num">08 &mdash; Aljabar Linear</div>
         <h3>Nilai &amp; Vektor Eigen</h3>
         <p>Mencari nilai eigen dan vektor eigen dari matriks dengan kalkulator langkah demi langkah, ruang eigen, dan visualisasi geometri 2D.</p>
         <div class="learn-item-meta">
@@ -339,7 +355,7 @@ pub async fn handler() -> Html<String> {
       </a>
 
       <a href="/Learning/Selection-Sorting/" class="learn-item glass">
-        <div class="learn-item-num">08 &mdash; Sorting</div>
+        <div class="learn-item-num">09 &mdash; Sorting</div>
         <h3>Selection Sort</h3>
         <p>Pengurutan dengan memilih elemen ekstrem tiap putaran lalu menukarnya ke posisi final. Lengkap dengan animasi langkah, pointer, dan analisis stabilitas.</p>
         <div class="learn-item-meta">
@@ -349,7 +365,7 @@ pub async fn handler() -> Html<String> {
       </a>
 
       <a href="/Learning/Quick-Sorting/" class="learn-item glass">
-        <div class="learn-item-num">09 &mdash; Sorting</div>
+        <div class="learn-item-num">10 &mdash; Sorting</div>
         <h3>Quick Sort</h3>
         <p>Divide and conquer dengan partisi Lomuto/Hoare dan pilihan pivot. Visualisasi batang, pohon rekursi, call stack, dan analisis kasus.</p>
         <div class="learn-item-meta">
@@ -359,7 +375,7 @@ pub async fn handler() -> Html<String> {
       </a>
 
       <a href="/Learning/Benchmark/" class="learn-item glass">
-        <div class="learn-item-num">10 &mdash; Sorting</div>
+        <div class="learn-item-num">11 &mdash; Sorting</div>
         <h3>Benchmark Sorting</h3>
         <p>Balapan Bubble, Selection, Quick, dan Insertion pada array yang sama, tabel perbandingan, dan grafik pertumbuhan operasi.</p>
         <div class="learn-item-meta">
