@@ -385,10 +385,14 @@ function fallbackCopy(text) {
 }
 
 function renderGrowth() {
+  var baseSize = 0;
+  try { baseSize = parseInput($('arrInput').value).length; } catch (e) { baseSize = 0; }
+  var seed = parseInt($('randSeed').value, 10) || 1;
   var ns = [5, 10, 20, 50, 100];
+  if (baseSize > 0 && ns.indexOf(baseSize) === -1) ns = ns.concat([baseSize]).sort(function (a, b) { return a - b; });
   var series = { bubble: [], selection: [], insertion: [], quick: [] };
   ns.forEach(function (n) {
-    var arr = Rng.randomArray(n, 1000 + n, { min: -9, max: 99 });
+    var arr = Rng.randomArray(n, seed + n, { min: -9, max: 99 });
     series.bubble.push(window.BubbleEngine.buildSteps(arr, { direction: 'asc' }).comparisons);
     series.selection.push(window.SelectionEngine.buildSteps(arr, { direction: 'asc' }).comparisons);
     series.insertion.push(window.InsertionEngine.buildSteps(arr, { direction: 'asc' }).comparisons);
