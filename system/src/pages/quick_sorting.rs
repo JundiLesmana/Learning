@@ -135,6 +135,7 @@ pub async fn handler() -> Html<String> {
         <li><a href="/Learning/Bubble-Sorting/"><span class="dot"></span>Bubble Sort</a></li>
         <li><a href="/Learning/Selection-Sorting/"><span class="dot"></span>Selection Sort</a></li>
         <li><a href="/Learning/Quick-Sorting/" class="active"><span class="dot"></span>Quick Sort</a></li>
+        <li><a href="/Learning/Merge-Sorting/"><span class="dot"></span>Merge Sort</a></li>
         <li><a href="/Learning/Sorting-Alasan/"><span class="dot"></span>Sorting: Alasan & Contoh Program</a></li>
         <li><a href="/Learning/Benchmark/"><span class="dot"></span>Benchmark</a></li>
         <span class="sidebar-section-label">Pointer &amp; Memori</span>
