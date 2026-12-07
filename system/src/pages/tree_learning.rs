@@ -92,6 +92,7 @@ pub async fn handler() -> Html<String> {
         <li><a href="/Learning/Bubble-Sorting/"><i class="tl-sidebar-dot"></i>Bubble Sort</a></li>
         <li><a href="/Learning/Selection-Sorting/"><i class="tl-sidebar-dot"></i>Selection Sort</a></li>
         <li><a href="/Learning/Quick-Sorting/"><i class="tl-sidebar-dot"></i>Quick Sort</a></li>
+        <li><a href="/Learning/Merge-Sorting/"><i class="tl-sidebar-dot"></i>Merge Sort</a></li>
         <li><a href="/Learning/Benchmark/"><i class="tl-sidebar-dot"></i>Benchmark</a></li>
         <span class="tl-sidebar-label">Pointer &amp; Memori</span>
         <li><a href="/Learning/Pointer/"><i class="tl-sidebar-dot"></i>Pointer Simulation</a></li>

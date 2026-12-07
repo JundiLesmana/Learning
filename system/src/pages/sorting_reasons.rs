@@ -92,8 +92,8 @@ pub async fn handler() -> Html<String> {
           </a>
         </li>
         <li>
-          <a href="/Learning/Sorting-Alasan/" class="active">
-            <span class="dot"></span>Sorting: Alasan & Contoh Program
+          <a href="/Learning/Bubble-Sorting/">
+            <span class="dot"></span>Bubble Sort
           </a>
         </li>
         <li>
@@ -104,6 +104,16 @@ pub async fn handler() -> Html<String> {
         <li>
           <a href="/Learning/Quick-Sorting/">
             <span class="dot"></span>Quick Sort
+          </a>
+        </li>
+        <li>
+          <a href="/Learning/Merge-Sorting/">
+            <span class="dot"></span>Merge Sort
+          </a>
+        </li>
+        <li>
+          <a href="/Learning/Sorting-Alasan/" class="active">
+            <span class="dot"></span>Sorting: Alasan & Contoh Program
           </a>
         </li>
         <li>

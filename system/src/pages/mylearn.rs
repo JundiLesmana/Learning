@@ -212,6 +212,12 @@ pub async fn handler() -> Html<String> {
           </a>
         </li>
         <li>
+          <a href="/Learning/Merge-Sorting/">
+            <span class="dot"></span>
+            Merge Sort
+          </a>
+        </li>
+        <li>
           <a href="/Learning/Benchmark/">
             <span class="dot"></span>
             Bandingkan
@@ -374,10 +380,20 @@ pub async fn handler() -> Html<String> {
         </div>
       </a>
 
-      <a href="/Learning/Benchmark/" class="learn-item glass">
+      <a href="/Learning/Merge-Sorting/" class="learn-item glass">
         <div class="learn-item-num">11 &mdash; Sorting</div>
+        <h3>Merge Sort</h3>
+        <p>Divide and conquer stabil dengan pembagian di mid dan penggabungan dua pointer. O(n log n) konsisten, pohon rekursi, analisis perbandingan, bukti stabilitas.</p>
+        <div class="learn-item-meta">
+          <span class="meta-badge">Interaktif</span>
+          <span class="meta-time">Simulasi tersedia</span>
+        </div>
+      </a>
+
+      <a href="/Learning/Benchmark/" class="learn-item glass">
+        <div class="learn-item-num">12 &mdash; Sorting</div>
         <h3>Benchmark Sorting</h3>
-        <p>Balapan Bubble, Selection, Quick, dan Insertion pada array yang sama, tabel perbandingan, dan grafik pertumbuhan operasi.</p>
+        <p>Balapan Bubble, Selection, Quick, Insertion, dan Merge pada array yang sama, tabel perbandingan, dan grafik pertumbuhan operasi.</p>
         <div class="learn-item-meta">
           <span class="meta-badge">Interaktif</span>
           <span class="meta-time">Grafik tersedia</span>

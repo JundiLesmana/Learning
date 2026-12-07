@@ -207,6 +207,12 @@ pub async fn handler() -> Html<String> {
         <p>Visualisasi animasi proses pengurutan data dengan prinsip bubble sort, dilengkapi simulasi input kustom.</p>
         <div class="learn-card-footer">Interaktif &mdash; Input bebas</div>
       </a>
+      <a href="/Learning/Merge-Sorting/" class="learn-card glass">
+        <div class="learn-card-tag">Algoritma / Sorting</div>
+        <h3>Merge Sort</h3>
+        <p>Divide &amp; conquer stabil dengan pembagian di mid dan penggabungan dua pointer. Pohon rekursi, call stack, analisis perbandingan, bukti stabilitas.</p>
+        <div class="learn-card-footer">Interaktif &mdash; Input bebas</div>
+      </a>
     </div>
   </div>
 </section>

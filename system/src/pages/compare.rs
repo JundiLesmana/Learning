@@ -100,6 +100,7 @@ pub async fn handler() -> Html<String> {
         <li><a href="/Learning/Bubble-Sorting/"><span class="dot"></span>Bubble Sort</a></li>
         <li><a href="/Learning/Selection-Sorting/"><span class="dot"></span>Selection Sort</a></li>
         <li><a href="/Learning/Quick-Sorting/"><span class="dot"></span>Quick Sort</a></li>
+        <li><a href="/Learning/Merge-Sorting/"><span class="dot"></span>Merge Sort</a></li>
         <li><a href="/Learning/Benchmark/" class="active"><span class="dot"></span>Benchmark</a></li>
         <span class="sidebar-section-label">Pointer &amp; Memori</span>
         <li><a href="/Learning/Pointer/"><span class="dot"></span>Pointer Simulation</a></li>
@@ -183,9 +184,9 @@ pub async fn handler() -> Html<String> {
     <div class="sim-card glass">
       <div class="sim-title">Tabel Perbandingan (array saat ini)</div>
       <table class="data-table"><thead><tr>
-        <th>Algoritma</th><th>Perbandingan</th><th>Pertukaran</th><th>Stabil</th><th>In-place</th><th>Hasil</th>
+        <th>Algoritma</th><th>Perbandingan</th><th>Pertukaran/Penulisan</th><th>Stabil</th><th>In-place</th><th>Ruang tambahan</th><th>Hasil</th>
       </tr></thead><tbody id="cmpBody"></tbody></table>
-      <div class="note">"Pertukaran" = jumlah operasi tukar/geser. Insertion stabil &amp; O(1) ruang; Selection &amp; Quick tidak stabil; Bubble stabil.</div>
+      <div class="note">"Pertukaran/Penulisan" = jumlah operasi tukar/geser/salin. Insertion &amp; Merge stabil &amp; O(1)/O(n) ruang; Selection &amp; Quick tidak stabil; Bubble stabil.</div>
     </div>
 
     <div class="sim-card glass">
@@ -193,9 +194,9 @@ pub async fn handler() -> Html<String> {
       <div class="chart-wrap" id="chartWrap"></div>
       <div class="chart-legend" id="chartLegend"></div>
       <table class="data-table" style="margin-top:16px;"><thead><tr>
-        <th>n</th><th>Bubble</th><th>Selection</th><th>Insertion</th><th>Quick (tengah)</th>
+        <th>n</th><th>Bubble</th><th>Selection</th><th>Insertion</th><th>Quick (tengah)</th><th>Merge</th>
       </tr></thead><tbody id="growthBody"></tbody></table>
-      <div class="note">Setiap titik dihitung dengan menjalankan algoritma pada array acak seeded (seed = 1000+n), bukan angka tetap. Quick memakai pivot tengah (Lomuto).</div>
+      <div class="note">Setiap titik dihitung dengan menjalankan algoritma pada array acak seeded (seed = 1000+n), bukan angka tetap. Quick memakai pivot tengah (Lomuto). Merge konsisten O(n log n).</div>
     </div>
   </main>
 </div>
@@ -205,6 +206,7 @@ pub async fn handler() -> Html<String> {
 <script>__SELECTION__</script>
 <script>__QUICK__</script>
 <script>__INSERTION__</script>
+<script>__MERGE__</script>
 <script>
 'use strict';
 var Rng = window.SortRng;
@@ -212,7 +214,8 @@ var Engines = [
   { key: 'bubble', name: 'Bubble', E: window.BubbleEngine, color: '#60a5fa', opts: {} },
   { key: 'selection', name: 'Selection', E: window.SelectionEngine, color: '#fbbf24', opts: {} },
   { key: 'quick', name: 'Quick', E: window.QuickEngine, color: '#a855f7', opts: { scheme: 'lomuto', pivot: 'middle' } },
-  { key: 'insertion', name: 'Insertion', E: window.InsertionEngine, color: '#4ade80', opts: {} }
+  { key: 'insertion', name: 'Insertion', E: window.InsertionEngine, color: '#4ade80', opts: {} },
+  { key: 'merge', name: 'Merge', E: window.MergeEngine, color: '#15803d', opts: { variant: 'topdown' } }
 ];
 var race = [];
 var playing = false;
@@ -315,12 +318,15 @@ function renderTable(arr) {
   race.forEach(function (r) {
     var res = r.res;
     var stable = (res.stable != null) ? res.stable : !res.unstable;
+    var inPlace = r.eng.key === 'merge' ? 'Tidak' : 'Ya';
+    var space = r.eng.key === 'merge' ? 'O(n)' : 'O(1)';
     var tr = document.createElement('tr');
     tr.innerHTML = '<td>' + r.eng.name + '</td>' +
       '<td>' + res.comparisons + '</td>' +
-      '<td>' + res.swaps + '</td>' +
+      '<td>' + (res.swaps != null ? res.swaps : res.writes) + '</td>' +
       '<td class="' + (stable ? 'yes' : 'no') + '">' + (stable ? 'Ya' : 'Tidak') + '</td>' +
-      '<td class="yes">Ya</td>' +
+      '<td class="' + (inPlace === 'Ya' ? 'yes' : 'no') + '">' + inPlace + '</td>' +
+      '<td>' + space + '</td>' +
       '<td>[' + res.result.join(', ') + ']</td>';
     body.appendChild(tr);
   });
@@ -391,13 +397,14 @@ function renderGrowth() {
   var seed = parseInt($('randSeed').value, 10) || 1;
   var ns = [5, 10, 20, 50, 100];
   if (baseSize > 0 && ns.indexOf(baseSize) === -1) ns = ns.concat([baseSize]).sort(function (a, b) { return a - b; });
-  var series = { bubble: [], selection: [], insertion: [], quick: [] };
+  var series = { bubble: [], selection: [], insertion: [], quick: [], merge: [] };
   ns.forEach(function (n) {
     var arr = Rng.randomArray(n, seed + n, { min: -9, max: 99 });
     series.bubble.push(window.BubbleEngine.buildSteps(arr, { direction: 'asc' }).comparisons);
     series.selection.push(window.SelectionEngine.buildSteps(arr, { direction: 'asc' }).comparisons);
     series.insertion.push(window.InsertionEngine.buildSteps(arr, { direction: 'asc' }).comparisons);
     series.quick.push(window.QuickEngine.buildSteps(arr, { scheme: 'lomuto', pivot: 'middle', direction: 'asc' }).comparisons);
+    series.merge.push(window.MergeEngine.buildSteps(arr, { variant: 'topdown', direction: 'asc' }).comparisons);
   });
 
   var W = 680, H = 300, padL = 46, padR = 16, padT = 16, padB = 34;
@@ -421,7 +428,7 @@ function renderGrowth() {
   });
   svg += '<text x="' + ((padL + W - padR) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#9898b0" font-size="10">n (ukuran array)</text>';
 
-  var map = { bubble: '#60a5fa', selection: '#fbbf24', insertion: '#4ade80', quick: '#a855f7' };
+  var map = { bubble: '#60a5fa', selection: '#fbbf24', insertion: '#4ade80', quick: '#a855f7', merge: '#15803d' };
   Object.keys(series).forEach(function (k) {
     var pts = series[k].map(function (v, i) { return xs(i) + ',' + ys(v); }).join(' ');
     svg += '<polyline fill="none" stroke="' + map[k] + '" stroke-width="2" points="' + pts + '"/>';
@@ -430,7 +437,7 @@ function renderGrowth() {
   svg += '</svg>';
   $('chartWrap').innerHTML = svg;
 
-  var names = { bubble: 'Bubble', selection: 'Selection', insertion: 'Insertion', quick: 'Quick (tengah)' };
+  var names = { bubble: 'Bubble', selection: 'Selection', insertion: 'Insertion', quick: 'Quick (tengah)', merge: 'Merge' };
   $('chartLegend').innerHTML = Object.keys(series).map(function (k) {
     return '<span class="chip"><span class="sw" style="background:' + map[k] + '"></span>' + names[k] + '</span>';
   }).join('');
@@ -439,7 +446,7 @@ function renderGrowth() {
   ns.forEach(function (n, i) {
     var tr = document.createElement('tr');
     tr.innerHTML = '<td>' + n + '</td><td>' + series.bubble[i] + '</td><td>' + series.selection[i] +
-      '</td><td>' + series.insertion[i] + '</td><td>' + series.quick[i] + '</td>';
+      '</td><td>' + series.insertion[i] + '</td><td>' + series.quick[i] + '</td><td>' + series.merge[i] + '</td>';
     body.appendChild(tr);
   });
 }
@@ -453,6 +460,7 @@ window.addEventListener('DOMContentLoaded', function () { prepare(); renderGrowt
         .replace("__BUBBLE__", include_str!("sorting/bubble.js"))
         .replace("__SELECTION__", include_str!("sorting/selection.js"))
         .replace("__QUICK__", include_str!("sorting/quick.js"))
-        .replace("__INSERTION__", include_str!("sorting/insertion.js"));
+        .replace("__INSERTION__", include_str!("sorting/insertion.js"))
+        .replace("__MERGE__", include_str!("sorting/merge.js"));
     Html(layout("Benchmark", "compare", "/Learning/", &body))
 }

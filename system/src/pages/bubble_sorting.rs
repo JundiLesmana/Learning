@@ -107,6 +107,11 @@ pub async fn handler() -> Html<String> {
           </a>
         </li>
         <li>
+          <a href="/Learning/Merge-Sorting/">
+            <span class="dot"></span>Merge Sort
+          </a>
+        </li>
+        <li>
           <a href="/Learning/Sorting-Alasan/">
             <span class="dot"></span>Sorting: Alasan & Contoh Program
           </a>
