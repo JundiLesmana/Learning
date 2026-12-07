@@ -13,6 +13,7 @@ async fn main() {
         .route("/Selection-Sorting", get(pages::selection_sorting::handler))
         .route("/Quick-Sorting", get(pages::quick_sorting::handler))
         .route("/Merge-Sorting", get(pages::merge_sorting::handler))
+        .route("/Shell-Sorting", get(pages::shell_sorting::handler))
         .route("/Sorting-Alasan", get(pages::sorting_reasons::handler))
         .route("/Benchmark", get(pages::compare::handler))
         .route("/Pointer", get(pages::pointer::handler))

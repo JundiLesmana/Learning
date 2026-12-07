@@ -218,6 +218,12 @@ pub async fn handler() -> Html<String> {
           </a>
         </li>
         <li>
+          <a href="/Learning/Shell-Sorting/">
+            <span class="dot"></span>
+            Shell Sort
+          </a>
+        </li>
+        <li>
           <a href="/Learning/Benchmark/">
             <span class="dot"></span>
             Bandingkan
@@ -390,8 +396,18 @@ pub async fn handler() -> Html<String> {
         </div>
       </a>
 
-      <a href="/Learning/Benchmark/" class="learn-item glass">
+      <a href="/Learning/Shell-Sorting/" class="learn-item glass">
         <div class="learn-item-num">12 &mdash; Sorting</div>
+        <h3>Shell Sort</h3>
+        <p>Perbaikan Insertion Sort dengan insertion sort berjarak (gap). Simulasi langkah demi langkah, bandingan urutan gap, dan analisis pergeseran vs Insertion Sort.</p>
+        <div class="learn-item-meta">
+          <span class="meta-badge">Interaktif</span>
+          <span class="meta-time">Simulasi tersedia</span>
+        </div>
+      </a>
+
+      <a href="/Learning/Benchmark/" class="learn-item glass">
+        <div class="learn-item-num">13 &mdash; Sorting</div>
         <h3>Benchmark Sorting</h3>
         <p>Balapan Bubble, Selection, Quick, Insertion, dan Merge pada array yang sama, tabel perbandingan, dan grafik pertumbuhan operasi.</p>
         <div class="learn-item-meta">

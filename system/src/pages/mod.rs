@@ -7,6 +7,7 @@ pub mod bubble_sorting;
 pub mod selection_sorting;
 pub mod quick_sorting;
 pub mod merge_sorting;
+pub mod shell_sorting;
 pub mod compare;
 pub mod pointer;
 pub mod statistics;
