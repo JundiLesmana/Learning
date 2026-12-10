@@ -1,7 +1,7 @@
 /* Uji unit usecases (pure). Jalankan: node system/test_usecases.js */
 'use strict';
 var assert = require('assert');
-var U = require('./src/pages/sorting/usecases.js');
+var U = require('../src/pages/sorting/usecases.js');
 var passed = 0;
 function test(name, fn) { try { fn(); passed++; console.log('  ok  - ' + name); } catch (e) { console.error('  FAIL- ' + name + '\n       ' + e.message); process.exitCode = 1; } }
 function eq(a, b, msg) { assert.deepStrictEqual(a, b, msg); }

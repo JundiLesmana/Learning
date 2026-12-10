@@ -251,6 +251,12 @@ pub async fn handler() -> Html<String> {
           </a>
         </li>
         <li>
+          <a href="/Learning/MST/">
+            <span class="dot"></span>
+            Studi Kasus: Minimum Spanning Tree
+          </a>
+        </li>
+        <li>
           <a href="/Learning/Tree-Struktur-Data/">
             <span class="dot"></span>
             Tree &amp; Penelusuran Tree

@@ -3,8 +3,8 @@
 'use strict';
 
 var assert = require('assert');
-var M = require('./src/pages/sorting/merge.js');
-var Rng = require('./src/pages/sorting/rng.js');
+var M = require('../src/pages/sorting/merge.js');
+var Rng = require('../src/pages/sorting/rng.js');
 
 var passed = 0;
 function test(name, fn) {

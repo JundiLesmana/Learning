@@ -1,7 +1,7 @@
 /* Uji unit codegen. Jalankan: node system/test_codegen.js */
 'use strict';
 var assert = require('assert');
-var C = require('./src/pages/sorting/codegen.js');
+var C = require('../src/pages/sorting/codegen.js');
 var passed=0;
 function test(n,fn){try{fn();passed++;console.log('  ok  - '+n);}catch(e){console.error('  FAIL- '+n+'\n       '+e.message);process.exitCode=1;}}
 console.log('Codegen');
