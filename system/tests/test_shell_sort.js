@@ -3,9 +3,9 @@
 'use strict';
 
 var assert = require('assert');
-var S = require('./src/pages/sorting/shell.js');
-var I = require('./src/pages/sorting/insertion.js');
-var Rng = require('./src/pages/sorting/rng.js');
+var S = require('../src/pages/sorting/shell.js');
+var I = require('../src/pages/sorting/insertion.js');
+var Rng = require('../src/pages/sorting/rng.js');
 
 var passed = 0;
 function test(name, fn) {

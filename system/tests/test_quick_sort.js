@@ -3,8 +3,8 @@
 'use strict';
 
 var assert = require('assert');
-var Q = require('./src/pages/sorting/quick.js');
-var Rng = require('./src/pages/sorting/rng.js');
+var Q = require('../src/pages/sorting/quick.js');
+var Rng = require('../src/pages/sorting/rng.js');
 
 var passed = 0;
 function test(name, fn) {

@@ -3,8 +3,8 @@
 'use strict';
 
 var assert = require('assert');
-var B = require('./src/pages/sorting/bubble.js');
-var I = require('./src/pages/sorting/insertion.js');
+var B = require('../src/pages/sorting/bubble.js');
+var I = require('../src/pages/sorting/insertion.js');
 
 var passed = 0;
 function test(name, fn) {

@@ -19,9 +19,11 @@ async fn main() {
         .route("/Pointer", get(pages::pointer::handler))
         .route("/Distribusi-Normal", get(pages::statistics::handler))
         .route("/Pohon", get(pages::tree::handler))
+        .route("/MST", get(pages::mst::handler))
         .route("/Tree-Struktur-Data", get(pages::tree_learning::handler))
         .route("/Jaringan-Komputer", get(pages::network::handler))
         .route("/Nilai-Eigen", get(pages::eigen::handler))
+        // .route("/Aljabar-Linear-Ilmu-Komputer", get(pages::linapps::handler))
         .layer(CorsLayer::permissive());
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();

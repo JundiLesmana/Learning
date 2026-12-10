@@ -1,7 +1,7 @@
 /* Uji unit buildAnswer. Jalankan: node system/test_answer.js */
 'use strict';
 var assert = require('assert');
-var U = require('./src/pages/sorting/usecases.js');
+var U = require('../src/pages/sorting/usecases.js');
 var passed=0;
 function test(n,fn){try{fn();passed++;console.log('  ok  - '+n);}catch(e){console.error('  FAIL- '+n+'\n       '+e.message);process.exitCode=1;}}
 console.log('Answer');

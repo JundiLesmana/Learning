@@ -3,7 +3,7 @@
 'use strict';
 
 var assert = require('assert');
-var Sel = require('./src/pages/sorting/selection.js');
+var Sel = require('../src/pages/sorting/selection.js');
 
 var passed = 0;
 function test(name, fn) {

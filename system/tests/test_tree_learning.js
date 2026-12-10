@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const Tree = require('./src/tree_learning');
+const Tree = require('../src/tree_learning');
 
 let passed = 0;
 let failed = 0;
