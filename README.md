@@ -14,6 +14,7 @@ Website dokumentasi catatan belajar dibangun dengan **Rust** menggunakan framewo
   - **Bubble Sort** — animasi perbandingan & pertukaran, input kustom
   - **Pointer Simulation** — visualisasi memory layout, dereferensi, referensi, string character counter
   - **Distribusi Normal** — statistika & probabilitas, grafik histogram interaktif, data IoT (suhu, detak jantung, tegangan listrik)
+  - **Minimum Spanning Tree** — simulasi Kruskal langkah demi langkah
 - **Jaringan Komputer** — topologi jaringan, monitoring, defense in depth, troubleshooting dengan simulasi 3D interaktif
 
 ## Halaman
@@ -27,6 +28,7 @@ Website dokumentasi catatan belajar dibangun dengan **Rust** menggunakan framewo
 | `/Bubble-Sorting` | Simulasi Bubble Sort |
 | `/Pointer` | Simulasi Pointer & String Character Counter |
 | `/Distribusi-Normal` | Statistika Distribusi Normal (IoT) |
+| `/MST` | Studi kasus Minimum Spanning Tree |
 | `/Jaringan-Komputer` | Jaringan Komputer (Topologi, Monitoring, Defense, Troubleshooting) |
 
 ## Menjalankan
@@ -36,7 +38,7 @@ Website dokumentasi catatan belajar dibangun dengan **Rust** menggunakan framewo
 # Install: https://rustup.rs/
 
 cd system
-cargo run
+cargo run --bin learning-notes
 # Server: http://localhost:3000
 ```
 

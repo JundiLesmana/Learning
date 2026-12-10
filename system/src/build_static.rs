@@ -1,13 +1,9 @@
-use learning_notes::pages::{home, about, mylearn, insert_sorting, bubble_sorting, selection_sorting, quick_sorting, merge_sorting, shell_sorting, compare, pointer, statistics, tree, tree_learning, network, eigen};
+use learning_notes::pages::{home, about, mylearn, insert_sorting, bubble_sorting, selection_sorting, quick_sorting, merge_sorting, shell_sorting, compare, pointer, statistics, tree, mst, tree_learning, network, eigen};
 use std::fs;
 use std::path::Path;
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let out_dir = Path::new("docs");
-    fs::create_dir_all(out_dir)?;
-
-    let routes = vec![
+async fn routes() -> Vec<(&'static str, String)> {
+    vec![
         ("index.html", home::handler().await.0),
         ("about/index.html", about::handler().await.0),
         ("mylearn/index.html", mylearn::handler().await.0),
@@ -21,12 +17,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("Pointer/index.html", pointer::handler().await.0),
         ("Distribusi-Normal/index.html", statistics::handler().await.0),
         ("Pohon/index.html", tree::handler().await.0),
+        ("MST/index.html", mst::handler().await.0),
         ("Tree-Struktur-Data/index.html", tree_learning::handler().await.0),
         ("Jaringan-Komputer/index.html", network::handler().await.0),
         ("Nilai-Eigen/index.html", eigen::handler().await.0),
-    ];
+    ]
+}
 
-    for (path, html) in routes {
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let out_dir = Path::new("docs");
+    fs::create_dir_all(out_dir)?;
+
+    for (path, html) in routes().await {
         let full_path = out_dir.join(path);
         if let Some(parent) = full_path.parent() {
             fs::create_dir_all(parent)?;
@@ -45,4 +48,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("Generated: .nojekyll");
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn mst_navigation_has_a_generated_destination() {
+        let routes = routes().await;
+        let mylearn = routes.iter().find(|(path, _)| *path == "mylearn/index.html").unwrap();
+        let mst = routes.iter().find(|(path, _)| *path == "MST/index.html").unwrap();
+        assert!(mylearn.1.contains("href=\"/Learning/MST/\""));
+        assert!(mst.1.contains("<h1>Studi Kasus: Minimum Spanning Tree</h1>"));
+        assert!(mst.1.contains("function kruskal("));
+    }
 }
