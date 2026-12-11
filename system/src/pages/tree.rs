@@ -1046,6 +1046,7 @@ var TreeApp = (function () {
     var chosen = [];
     var total = 0;
     var steps = [];
+    var rootCount = 0;
     if (n === 0) return { chosen: chosen, total: 0, connected: true, steps: steps };
 
     if (start < 0) {
@@ -1059,6 +1060,7 @@ var TreeApp = (function () {
         usedEdge[first] = true;
         inTree[fe.u] = true;
         inTree[fe.v] = true;
+        rootCount = 1;
         chosen.push(first);
         total += fe.w;
         steps.push({
@@ -1070,10 +1072,12 @@ var TreeApp = (function () {
     } else {
       if (start >= n) start = 0;
       inTree[start] = true;
+      rootCount = 1;
     }
 
     var visitedCount = 0;
     for (var vi = 0; vi < n; vi++) if (inTree[vi]) visitedCount++;
+    var newComponentRoot = -1;
 
     while (visitedCount < n) {
       var best = null;
@@ -1088,20 +1092,35 @@ var TreeApp = (function () {
           }
         }
       }
-      if (!best) break;
+      if (!best) {
+        var nextRoot = -1;
+        for (var ri = 0; ri < n; ri++) {
+          if (!inTree[ri]) { nextRoot = ri; break; }
+        }
+        if (nextRoot < 0) break;
+        inTree[nextRoot] = true;
+        visitedCount++;
+        rootCount++;
+        newComponentRoot = nextRoot;
+        continue;
+      }
       usedEdge[best.id] = true;
       inTree[best.to] = true;
       visitedCount++;
       chosen.push(best.id);
       total += best.w;
       var be = edges[best.id];
+      var componentLog = newComponentRoot >= 0
+        ? 'Komponen baru: mulai dari simpul ' + label(newComponentRoot) + '. '
+        : '';
       steps.push({
         candidate: best.id, accepted: true, chosen: chosen.slice(),
         total: total,
-        log: 'Langkah ' + (steps.length + 1) + ': pilih sisi ' + label(be.u) + '-' + label(be.v) + ' (bobot ' + be.w + '), berbobot minimum yang bersisian dengan simpul di T dan tidak membentuk sirkuit.'
+        log: 'Langkah ' + (steps.length + 1) + ': ' + componentLog + 'pilih sisi ' + label(be.u) + '-' + label(be.v) + ' (bobot ' + be.w + '), berbobot minimum yang bersisian dengan simpul di T dan tidak membentuk sirkuit.'
       });
+      newComponentRoot = -1;
     }
-    return { chosen: chosen, total: total, connected: visitedCount === n, steps: steps };
+    return { chosen: chosen, total: total, connected: rootCount <= 1, steps: steps };
   }
 
   // Kruskal: returns { chosen, total, connected, steps }
@@ -1109,6 +1128,7 @@ var TreeApp = (function () {
     var order = [];
     for (var i = 0; i < edges.length; i++) order.push(i);
     order.sort(function (a, b) { return edges[a].w - edges[b].w || a - b; });
+    var requiredEdges = n - components(n, edges).length;
     var parent = [];
     for (var j = 0; j < n; j++) parent.push(j);
     function find(x) { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; }
@@ -1132,7 +1152,7 @@ var TreeApp = (function () {
       steps.push({
         candidate: id, accepted: accept, chosen: chosen.slice(),
         total: total,
-        log: 'Langkah ' + (oi + 1) + ': ' + log + ' (sisi terpilih ' + chosen.length + ' dari ' + (n - 1) + ')'
+        log: 'Langkah ' + (oi + 1) + ': ' + log + ' (sisi terpilih ' + chosen.length + ' dari ' + requiredEdges + ')'
       });
       if (chosen.length + 1 === n) break;
     }
@@ -1637,7 +1657,7 @@ function buildB() {
   B.edges = data.edges;
   canvasB.setData({ n: data.n, edges: data.edges, pos: layoutCircle(data.n) });
   populateStartSelect();
-  document.getElementById('needCountB').textContent = Math.max(0, data.n - 1);
+  document.getElementById('needCountB').textContent = Math.max(0, data.n - TreeApp.components(data.n, data.edges).length);
   computeFrames();
   return data;
 }
@@ -1834,9 +1854,9 @@ document.getElementById('randomB').addEventListener('click', function () {
 });
 
 document.getElementById('compareB').addEventListener('click', function () {
-  var data = buildFromInputs('nB', 'edgesB', 'errB', null);
+  stopPlay();
+  var data = buildB();
   if (!data) return;
-  B.n = data.n; B.edges = data.edges;
   var wrap = document.getElementById('compareWrapB');
   document.getElementById('allTreesWrapB').style.display = 'none';
   var start = parseInt(document.getElementById('startB').value, 10);
@@ -1854,7 +1874,7 @@ document.getElementById('compareB').addEventListener('click', function () {
   document.getElementById('kruskalTotalB').textContent = kr.connected ? kr.total : kr.total + ' (forest)';
   var note = document.getElementById('compareNoteB');
   if (!pr.connected || !kr.connected) {
-    note.innerHTML = 'Graf tidak terhubung: MST tidak ada. Kedua algoritma menghasilkan <strong>spanning forest</strong> dengan total bobot sama (jika bobot unik).';
+    note.innerHTML = 'Graf tidak terhubung: MST tunggal tidak ada. Prim dan Kruskal menghasilkan <strong>minimum spanning forest</strong> dengan total bobot yang sama: <strong>' + pr.total + '</strong>.';
   } else if (pr.total === kr.total) {
     note.innerHTML = 'Kedua algoritma menghasilkan total bobot MST yang sama: <strong>' + pr.total + '</strong>. Jumlah sisi: Prim ' + pr.chosen.length + ', Kruskal ' + kr.chosen.length + '.';
   } else {

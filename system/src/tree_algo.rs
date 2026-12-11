@@ -186,8 +186,8 @@ pub struct MstResult {
     pub connected: bool,
 }
 
-/// Prim's algorithm. `start` is the source vertex. For a disconnected graph
-/// only the component reachable from `start` is spanned (`connected=false`).
+/// Prim's algorithm. `start` is the source vertex. For a disconnected graph,
+/// it restarts at each unvisited component to produce a minimum spanning forest.
 pub fn prim(n: usize, edges: &[Edge], start: usize) -> MstResult {
     if n == 0 {
         return MstResult { edges: vec![], total: 0, connected: true };
@@ -203,6 +203,7 @@ pub fn prim(n: usize, edges: &[Edge], start: usize) -> MstResult {
     let mut total = 0i64;
     in_tree[start] = true;
     let mut visited_count = 1;
+    let mut component_count = 1;
 
     while visited_count < n {
         // Pick the minimum-weight edge crossing the cut (u in tree, v not).
@@ -228,10 +229,17 @@ pub fn prim(n: usize, edges: &[Edge], start: usize) -> MstResult {
                 chosen.push(eid);
                 total += w;
             }
-            None => break, // disconnected
+            None => {
+                let Some(next_root) = in_tree.iter().position(|&visited| !visited) else {
+                    break;
+                };
+                in_tree[next_root] = true;
+                visited_count += 1;
+                component_count += 1;
+            }
         }
     }
-    MstResult { edges: chosen, total, connected: visited_count == n }
+    MstResult { edges: chosen, total, connected: component_count == 1 }
 }
 
 /// Kruskal's algorithm with union-find. Edges are processed by ascending
@@ -419,12 +427,20 @@ mod tests {
     }
 
     #[test]
-    fn disconnected_prim_reports_not_connected() {
-        let edges = vec![e(0, 1, 1), e(2, 3, 1)];
-        let r = prim(4, &edges, 0);
+    fn disconnected_prim_and_kruskal_return_the_same_spanning_forest() {
+        let edges = vec![
+            e(0, 1, 8),
+            e(1, 2, 2),
+            e(0, 2, 9),
+            e(3, 4, 4),
+        ];
+        let r = prim(6, &edges, 0);
         assert!(!r.connected);
-        assert_eq!(r.edges.len(), 1);
-        let k = kruskal(4, &edges);
+        assert_eq!(r.edges.len(), 3);
+        assert_eq!(r.total, 14);
+        let k = kruskal(6, &edges);
         assert!(!k.connected);
+        assert_eq!(k.edges.len(), 3);
+        assert_eq!(k.total, 14);
     }
 }
